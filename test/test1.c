@@ -46,9 +46,9 @@ int main(void)
 	// no accumulation needed
 	context.config.outputCfg.accessMode = EFFECT_BUFFER_ACCESS_WRITE;
 
-	status = Reverb_setConfig(&context, &(context.config));
+	//status = Reverb_setConfig(&context, &(context.config));
 
-	printf("--Reverb set config: %d.--\n", status);
+	//printf("--Reverb set config: %d.--\n", status);
 
 	audio_in.raw = inbuf;
 	audio_out.raw = outbuf;
@@ -81,11 +81,11 @@ int main(void)
 
 		printf("--Reverb process: %d.--\n", status);
 
-		for (i = 0; i < MAX_BUFSIZE; i++)
+		for (i = 0; i < FRAMECOUNT; i += 2)
 		{
 			if (outbuf[i] != inbuf[i])
 			{
-				printf("%04X: %02X\n", i, (uint8_t) outbuf[i]);
+				printf("%04X: %04X %04X\n", i, (uint16_t) inbuf[i], (uint16_t) outbuf[i]);
 			}
 		}
 	}
@@ -104,11 +104,11 @@ int main(void)
 
 		printf("--Reverb process iter %d: %d.--\n", k, status);
 
-		for (i = 0; i < MAX_BUFSIZE; i++)
+		for (i = 0; i < FRAMECOUNT; i += 2)
 		{
 			if (outbuf[i] != inbuf[i])
 			{
-				printf("%04X: %02X\n", i, (uint8_t) outbuf[i]);
+				printf("%04X: %04X %04X\n", i, (uint16_t) inbuf[i], (uint16_t) outbuf[i]);
 			}
 		}
 		// printf("\n");
