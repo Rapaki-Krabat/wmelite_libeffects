@@ -73,7 +73,7 @@ LOCAL_C_INCLUDES += \
 
 LOCAL_STATIC_LIBRARIES += libeffectscore
 
-LOCAL_CFLAGS += -std=c99
+LOCAL_CFLAGS += -std=c99 -Wall -Wextra -Wcast-align
 
 include $(BUILD_SHARED_LIBRARY)
 

@@ -53,7 +53,7 @@
 /*                                                                                  */
 /************************************************************************************/
 
-const static t_reverb_settings sReverbPresets[] = {
+static const t_reverb_settings sReverbPresets[] = {
         // REVERB_PRESET_NONE: values are unused
         {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
         // REVERB_PRESET_SMALLROOM
