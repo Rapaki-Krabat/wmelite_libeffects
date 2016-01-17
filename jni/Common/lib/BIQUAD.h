@@ -32,8 +32,7 @@ typedef struct
 {
     LVM_INT32 Storage[6];
 
-} Biquad_Instance_t;
-
+} Biquad_Instance_t __attribute__((aligned(8)));
 
 /**********************************************************************************
    COEFFICIENT TYPE DEFINITIONS

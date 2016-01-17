@@ -1659,7 +1659,7 @@ int Reverb_process(ReverbContext *pContext,
     /* Process all the available frames, block processing is handled internalLY by the LVM bundle */
     status = process(    (LVM_INT16 *)inBuffer->raw,
                          (LVM_INT16 *)outBuffer->raw,
-                                      outBuffer->frameCount,
+                         (int)        outBuffer->frameCount,
                                       pContext);
 
     if (pContext->boolEnabled == LVM_FALSE) {

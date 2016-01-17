@@ -46,7 +46,7 @@ typedef struct
 {
     LVM_INT32 Storage[6];
 
-} LVM_Timer_Instance_t;
+} LVM_Timer_Instance_t __attribute__((aligned(8)));
 
 typedef struct
 {
