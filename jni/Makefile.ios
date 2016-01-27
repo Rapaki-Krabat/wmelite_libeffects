@@ -102,6 +102,19 @@ SRCS=\
 	./Common/src/LVM_GetOmega.c \
 	./Common/src/LVC_Core_MixSoft_1St_D16C31_WRA.c
 
+INSTALLDIR_LIBRARY=libreverb/libcombined/
+INSTALLDIR=`$(PLATFORM_CONFIG) --installdir`
+INSTALLDIR_HEADERS1=libreverb/include/audio_effects/
+INSTALLDIR_HEADERS2=libreverb/include/Common/lib/
+INSTALLDIR_HEADERS3=libreverb/include/hardware/
+INSTALLDIR_HEADERS4=libreverb/include/Reverb/lib/
+INSTALLDIR_HEADERS5=libreverb/include/Wrapper/
+INSTALL_HEADERS1=$(wildcard audio_effects/*.h)
+INSTALL_HEADERS2=$(wildcard Common/lib/*.h)
+INSTALL_HEADERS3=$(wildcard hardware/*.h)
+INSTALL_HEADERS4=$(wildcard Reverb/lib/*.h)
+INSTALL_HEADERS5=$(wildcard Wrapper/*.h)
+
 ifeq ($(CUSTOM_PLATFORM_CONFIG),)
 PLATFORM_CONFIG=../../ios_platform_config.sh
 else
@@ -152,6 +165,7 @@ CXXFLAGS_SIM += $(STD_CXXFLAGS_SIM) $(EXTRA_CFLAGS_SIM)
 CFLAGS_PHONE = $(STD_CFLAGS_PHONE) $(EXTRA_CFLAGS_PHONE)
 CXXFLAGS_PHONE += $(STD_CXXFLAGS_PHONE) $(EXTRA_CFLAGS_PHONE)
 
+STATICLIB = lib$(TARGET).a
 STATICLIB_SIM = lib$(TARGET)-iphonesimulator.a
 STATICLIB_PHONE = lib$(TARGET)-iphone.a
 
@@ -234,6 +248,24 @@ $(STATICLIB_PHONE)-arm64: $(MODULES_ARM64)
 	@echo " (C++-arm64) $<"
 	@$(CXX_PHONE) -arch $(ARCH_PHONE_ARM64) $(CXXFLAGS_PHONE) -c $< -o $@
 
+combine_libs:
+	$(LIPO) -create `ls -1 $(STATICLIB_PHONE) 2>/dev/null || /bin/true` `ls -1 $(STATICLIB_SIM) 2>/dev/null || /bin/true` -output $(STATICLIB)
+	$(LIPO) -info $(STATICLIB)
+	
+install: combine_libs
+	mkdir -p $(INSTALLDIR)/$(INSTALLDIR_LIBRARY)
+	mkdir -p $(INSTALLDIR)/$(INSTALLDIR_HEADERS1)
+	mkdir -p $(INSTALLDIR)/$(INSTALLDIR_HEADERS2)
+	mkdir -p $(INSTALLDIR)/$(INSTALLDIR_HEADERS3)
+	mkdir -p $(INSTALLDIR)/$(INSTALLDIR_HEADERS4)
+	mkdir -p $(INSTALLDIR)/$(INSTALLDIR_HEADERS5)
+	cp $(STATICLIB) $(INSTALLDIR)/$(INSTALLDIR_LIBRARY)
+	cp $(INSTALL_HEADERS1) $(INSTALLDIR)/$(INSTALLDIR_HEADERS1)
+	cp $(INSTALL_HEADERS2) $(INSTALLDIR)/$(INSTALLDIR_HEADERS2)
+	cp $(INSTALL_HEADERS3) $(INSTALLDIR)/$(INSTALLDIR_HEADERS3)
+	cp $(INSTALL_HEADERS4) $(INSTALLDIR)/$(INSTALLDIR_HEADERS4)
+	cp $(INSTALL_HEADERS5) $(INSTALLDIR)/$(INSTALLDIR_HEADERS5)
+	
 clean:
 	rm -f core Dist/*.* u2dtmp* $(MODULES_i386) $(MODULES_x86_64) $(MODULES_ARMV7) $(MODULES_ARMV7S) $(MODULES_ARM64) $(STATICLIB_SIM) $(STATICLIB_PHONE) $(STATICLIB_SIM)-i386 $(STATICLIB_SIM)-x86_64 $(STATICLIB_PHONE)-armv7 $(STATICLIB_PHONE)-armv7s $(STATICLIB_PHONE)-arm64
 
