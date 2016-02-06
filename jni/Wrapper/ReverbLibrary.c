@@ -336,7 +336,7 @@ int process( LVM_INT16     *pIn,
 //
 //----------------------------------------------------------------------------
 
-void Reverb_free(ReverbContext *pContext){
+EXPORT_FUNCTION void Reverb_free(ReverbContext *pContext){
 
     LVREV_ReturnStatus_en     LvmStatus=LVREV_SUCCESS;         /* Function call status */
 //    LVREV_ControlParams_st    params;                        /* Control Parameters */
@@ -383,7 +383,7 @@ void Reverb_free(ReverbContext *pContext){
 //
 //----------------------------------------------------------------------------
 
-int Reverb_setConfig(ReverbContext *pContext, effect_config_t *pConfig){
+EXPORT_FUNCTION int Reverb_setConfig(ReverbContext *pContext, effect_config_t *pConfig){
     LVM_Fs_en   SampleRate;
     //ALOGV("\tReverb_setConfig start");
 
@@ -471,7 +471,7 @@ int Reverb_setConfig(ReverbContext *pContext, effect_config_t *pConfig){
 //
 //----------------------------------------------------------------------------
 
-void Reverb_getConfig(ReverbContext *pContext, effect_config_t *pConfig)
+EXPORT_FUNCTION void Reverb_getConfig(ReverbContext *pContext, effect_config_t *pConfig)
 {
     *pConfig = pContext->config;
 }   /* end Reverb_getConfig */
@@ -488,7 +488,7 @@ void Reverb_getConfig(ReverbContext *pContext, effect_config_t *pConfig)
 //
 //----------------------------------------------------------------------------
 
-int Reverb_init(ReverbContext *pContext) {
+EXPORT_FUNCTION int Reverb_init(ReverbContext *pContext) {
 //    int status;
 	LVREV_ReturnStatus_en     LvmStatus;
     LVREV_ControlParams_st    params;                         /* Control Parameters */
@@ -1273,7 +1273,7 @@ int32_t ReverbGetDensity(ReverbContext *pContext){
 // Side Effects:
 //
 //----------------------------------------------------------------------------
-int Reverb_LoadPreset(ReverbContext   *pContext)
+EXPORT_FUNCTION int Reverb_LoadPreset(ReverbContext   *pContext)
 {
     //TODO: add reflections delay, level and reverb delay when early reflections are
     // implemented
@@ -1320,7 +1320,7 @@ int Reverb_LoadPreset(ReverbContext   *pContext)
 //
 //----------------------------------------------------------------------------
 
-int Reverb_getParameter(ReverbContext *pContext,
+EXPORT_FUNCTION int Reverb_getParameter(ReverbContext *pContext,
                         void          *pParam,
                         uint32_t      *pValueSize,
                         void          *pValue){
@@ -1537,7 +1537,7 @@ int Reverb_getParameter(ReverbContext *pContext,
 //
 //----------------------------------------------------------------------------
 
-int Reverb_setParameter (ReverbContext *pContext, void *pParam, void *pValue){
+EXPORT_FUNCTION int Reverb_setParameter (ReverbContext *pContext, void *pParam, void *pValue){
     int status = 0;
     int16_t level;
     int16_t ratio;
@@ -1639,7 +1639,7 @@ int Reverb_setParameter (ReverbContext *pContext, void *pParam, void *pValue){
 } /* end Reverb_setParameter */
 
 /* Effect Control Interface Implementation: Process */
-int Reverb_process(ReverbContext *pContext,
+EXPORT_FUNCTION int Reverb_process(ReverbContext *pContext,
                                  audio_buffer_t         *inBuffer,
                                  audio_buffer_t         *outBuffer){
     // android::ReverbContext * pContext = (android::ReverbContext *) self;
@@ -1674,7 +1674,7 @@ int Reverb_process(ReverbContext *pContext,
 }   /* end Reverb_process */
 
 /* Effect Control Interface Implementation: Command */
-int Reverb_command(ReverbContext *pContext,
+EXPORT_FUNCTION int Reverb_command(ReverbContext *pContext,
                               uint32_t            cmdCode,
                               uint32_t            cmdSize,
                               void                *pCmdData,

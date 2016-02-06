@@ -20,7 +20,7 @@
 // from Reverb/lib
 #include "LVREV.h"
 
-#ifdef _WIN32
+#if defined(_WIN32) && !defined(__MINGW32__)
 
 typedef signed char int8_t;
 typedef short       int16_t;
