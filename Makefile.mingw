@@ -85,7 +85,7 @@ all: mkdirs $(OBJS) libreverbwrapper
 
 libreverbwrapper:
 	$(CC) $(LIBFLAGS) $(ARCHFLAGS) -o $(OUTDIR)/effects.dll $(OBJS)
-	ar rcs $(OUTDIR)/libeffects.a $(OBJS)
+	i586-mingw32msvc-ar rcs $(OUTDIR)/libeffects.a $(OBJS)
 
 reverbwrappertest: $(TESTOBJS) $(TESTOBJS2)
 	# $(CC) -fPIC -o $(OUTDIR)/reverbwrappertest $(ARCHFLAGS) $(OBJS) $(TESTOBJS) -lm
