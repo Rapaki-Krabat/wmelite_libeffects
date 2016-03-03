@@ -18,6 +18,10 @@
 #ifndef __INSTALLOC_H__
 #define __INSTALLOC_H__
 
+#ifdef WIN32
+#include <stddef.h>
+#endif
+
 #ifdef __cplusplus
 extern "C" {
 #endif /* __cplusplus */

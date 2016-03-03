@@ -18,6 +18,10 @@
 #ifndef __LVM_TIMER_H__
 #define __LVM_TIMER_H__
 
+#ifdef WIN32
+#define __attribute__(x)
+#endif
+
 #include "LVM_Types.h"
 
 /****************************************************************************************/

@@ -18,6 +18,9 @@
 #ifndef _BIQUAD_H_
 #define _BIQUAD_H_
 
+#ifdef WIN32
+#define __attribute__(x)
+#endif
 
 #ifdef __cplusplus
 extern "C" {
