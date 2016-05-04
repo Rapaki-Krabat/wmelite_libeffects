@@ -18,7 +18,7 @@
 #ifndef __INSTALLOC_H__
 #define __INSTALLOC_H__
 
-#ifdef WIN32
+#if defined(WIN32) || defined(_WIN32)
 #include <stddef.h>
 #endif
 

@@ -18,7 +18,7 @@
 #ifndef __LVM_TIMER_H__
 #define __LVM_TIMER_H__
 
-#ifdef WIN32
+#if defined(WIN32) || defined(_WIN32)
 #define __attribute__(x)
 #endif
 

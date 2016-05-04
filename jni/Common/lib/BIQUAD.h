@@ -18,7 +18,7 @@
 #ifndef _BIQUAD_H_
 #define _BIQUAD_H_
 
-#ifdef WIN32
+#if defined(WIN32) || defined(_WIN32)
 #define __attribute__(x)
 #endif
 
