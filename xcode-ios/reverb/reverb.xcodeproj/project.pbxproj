@@ -7,7 +7,6 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		65CA5D251B48366500A7268E /* libreverb.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 65CA5D191B48366500A7268E /* libreverb.a */; };
 		65CA5DAE1B4836BE00A7268E /* Abs_32.c in Sources */ = {isa = PBXBuildFile; fileRef = 65CA5D411B4836BE00A7268E /* Abs_32.c */; };
 		65CA5DAF1B4836BE00A7268E /* Add2_Sat_16x16.c in Sources */ = {isa = PBXBuildFile; fileRef = 65CA5D421B4836BE00A7268E /* Add2_Sat_16x16.c */; };
 		65CA5DB01B4836BE00A7268E /* Add2_Sat_32x32.c in Sources */ = {isa = PBXBuildFile; fileRef = 65CA5D431B4836BE00A7268E /* Add2_Sat_32x32.c */; };
@@ -107,16 +106,6 @@
 		65CA5E1C1B48370D00A7268E /* ReverbLibrary.c in Sources */ = {isa = PBXBuildFile; fileRef = 65CA5E1A1B48370D00A7268E /* ReverbLibrary.c */; };
 /* End PBXBuildFile section */
 
-/* Begin PBXContainerItemProxy section */
-		65CA5D261B48366500A7268E /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 65CA5D111B48366500A7268E /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = 65CA5D181B48366500A7268E;
-			remoteInfo = reverb;
-		};
-/* End PBXContainerItemProxy section */
-
 /* Begin PBXCopyFilesBuildPhase section */
 		65CA5D171B48366500A7268E /* CopyFiles */ = {
 			isa = PBXCopyFilesBuildPhase;
@@ -131,7 +120,6 @@
 
 /* Begin PBXFileReference section */
 		65CA5D191B48366500A7268E /* libreverb.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libreverb.a; sourceTree = BUILT_PRODUCTS_DIR; };
-		65CA5D241B48366500A7268E /* reverbTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = reverbTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		65CA5D2A1B48366500A7268E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		65CA5D331B48369B00A7268E /* effect_environmentalreverb.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = effect_environmentalreverb.h; path = ../../jni/audio_effects/effect_environmentalreverb.h; sourceTree = "<group>"; };
 		65CA5D341B48369B00A7268E /* effect_presetreverb.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = effect_presetreverb.h; path = ../../jni/audio_effects/effect_presetreverb.h; sourceTree = "<group>"; };
@@ -277,14 +265,6 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		65CA5D211B48366500A7268E /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				65CA5D251B48366500A7268E /* libreverb.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -440,7 +420,6 @@
 			isa = PBXGroup;
 			children = (
 				65CA5D191B48366500A7268E /* libreverb.a */,
-				65CA5D241B48366500A7268E /* reverbTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -481,37 +460,16 @@
 			productReference = 65CA5D191B48366500A7268E /* libreverb.a */;
 			productType = "com.apple.product-type.library.static";
 		};
-		65CA5D231B48366500A7268E /* reverbTests */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = 65CA5D301B48366500A7268E /* Build configuration list for PBXNativeTarget "reverbTests" */;
-			buildPhases = (
-				65CA5D201B48366500A7268E /* Sources */,
-				65CA5D211B48366500A7268E /* Frameworks */,
-				65CA5D221B48366500A7268E /* Resources */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-				65CA5D271B48366500A7268E /* PBXTargetDependency */,
-			);
-			name = reverbTests;
-			productName = reverbTests;
-			productReference = 65CA5D241B48366500A7268E /* reverbTests.xctest */;
-			productType = "com.apple.product-type.bundle.unit-test";
-		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
 		65CA5D111B48366500A7268E /* Project object */ = {
 			isa = PBXProject;
 			attributes = {
-				LastUpgradeCheck = 0640;
+				LastUpgradeCheck = 0940;
 				ORGANIZATIONNAME = "Daniel Sobe";
 				TargetAttributes = {
 					65CA5D181B48366500A7268E = {
-						CreatedOnToolsVersion = 6.4;
-					};
-					65CA5D231B48366500A7268E = {
 						CreatedOnToolsVersion = 6.4;
 					};
 				};
@@ -529,20 +487,9 @@
 			projectRoot = "";
 			targets = (
 				65CA5D181B48366500A7268E /* reverb */,
-				65CA5D231B48366500A7268E /* reverbTests */,
 			);
 		};
 /* End PBXProject section */
-
-/* Begin PBXResourcesBuildPhase section */
-		65CA5D221B48366500A7268E /* Resources */ = {
-			isa = PBXResourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-/* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		65CA5D151B48366500A7268E /* Sources */ = {
@@ -649,22 +596,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		65CA5D201B48366500A7268E /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 /* End PBXSourcesBuildPhase section */
-
-/* Begin PBXTargetDependency section */
-		65CA5D271B48366500A7268E /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = 65CA5D181B48366500A7268E /* reverb */;
-			targetProxy = 65CA5D261B48366500A7268E /* PBXContainerItemProxy */;
-		};
-/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		65CA5D2B1B48366500A7268E /* Debug */ = {
@@ -675,18 +607,29 @@
 				CLANG_CXX_LIBRARY = "libc++";
 				CLANG_ENABLE_MODULES = YES;
 				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
 				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
 				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
 				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
 				CLANG_WARN_EMPTY_BODY = YES;
 				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
 				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
 				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu99;
 				GCC_DYNAMIC_NO_PIC = NO;
 				GCC_NO_COMMON_BLOCKS = YES;
@@ -702,7 +645,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 6.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 8.0;
 				MTL_ENABLE_DEBUG_INFO = YES;
 				ONLY_ACTIVE_ARCH = YES;
 				OTHER_CFLAGS = (
@@ -725,13 +668,23 @@
 				CLANG_CXX_LIBRARY = "libc++";
 				CLANG_ENABLE_MODULES = YES;
 				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
 				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
 				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
 				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
 				CLANG_WARN_EMPTY_BODY = YES;
 				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
 				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
 				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
@@ -746,7 +699,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 6.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 8.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				OTHER_CFLAGS = (
 					"-Wall",
@@ -764,16 +717,12 @@
 		65CA5D2E1B48366500A7268E /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ARCHS = (
-					"$(ARCHS_STANDARD)",
-					armv7s,
-				);
 				HEADER_SEARCH_PATHS = (
 					"$(inherited)",
 					/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/include,
 					../../jni/,
 				);
-				IPHONEOS_DEPLOYMENT_TARGET = 5.1;
+				IPHONEOS_DEPLOYMENT_TARGET = 8.0;
 				OTHER_LDFLAGS = "-ObjC";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
@@ -784,52 +733,16 @@
 		65CA5D2F1B48366500A7268E /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ARCHS = (
-					"$(ARCHS_STANDARD)",
-					armv7s,
-				);
 				HEADER_SEARCH_PATHS = (
 					"$(inherited)",
 					/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/include,
 					../../jni/,
 				);
-				IPHONEOS_DEPLOYMENT_TARGET = 5.1;
+				IPHONEOS_DEPLOYMENT_TARGET = 8.0;
 				OTHER_LDFLAGS = "-ObjC";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
 				TARGETED_DEVICE_FAMILY = "1,2";
-			};
-			name = Release;
-		};
-		65CA5D311B48366500A7268E /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
-				FRAMEWORK_SEARCH_PATHS = (
-					"$(SDKROOT)/Developer/Library/Frameworks",
-					"$(inherited)",
-				);
-				GCC_PREPROCESSOR_DEFINITIONS = (
-					"DEBUG=1",
-					"$(inherited)",
-				);
-				INFOPLIST_FILE = reverbTests/Info.plist;
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
-				PRODUCT_NAME = "$(TARGET_NAME)";
-			};
-			name = Debug;
-		};
-		65CA5D321B48366500A7268E /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
-				FRAMEWORK_SEARCH_PATHS = (
-					"$(SDKROOT)/Developer/Library/Frameworks",
-					"$(inherited)",
-				);
-				INFOPLIST_FILE = reverbTests/Info.plist;
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
-				PRODUCT_NAME = "$(TARGET_NAME)";
 			};
 			name = Release;
 		};
@@ -850,15 +763,6 @@
 			buildConfigurations = (
 				65CA5D2E1B48366500A7268E /* Debug */,
 				65CA5D2F1B48366500A7268E /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
-		65CA5D301B48366500A7268E /* Build configuration list for PBXNativeTarget "reverbTests" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				65CA5D311B48366500A7268E /* Debug */,
-				65CA5D321B48366500A7268E /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
