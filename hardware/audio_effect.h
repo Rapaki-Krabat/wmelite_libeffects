@@ -21,7 +21,12 @@
 #include <errno.h>
 #ifndef _WIN32
 #include <strings.h>
-#include <sys/cdefs.h>
+#ifndef __EMSCRIPTEN__
+    #include <sys/cdefs.h>
+#else
+    #define __BEGIN_DECLS
+    #define __END_DECLS  
+#endif
 #else
 #ifdef __cplusplus
 #define __BEGIN_DECLS extern"C"{
