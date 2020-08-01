@@ -17,7 +17,7 @@
 #ifndef ANDROID_EFFECT_ENVIRONMENTALREVERB_H_
 #define ANDROID_EFFECT_ENVIRONMENTALREVERB_H_
 
-#include <hardware/audio_effect.h>
+#include <audio_effect.h>
 
 #if __cplusplus
 extern "C" {

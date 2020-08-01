@@ -17,48 +17,14 @@
 #ifndef ANDROID_EFFECTREVERB_H_
 #define ANDROID_EFFECTREVERB_H_
 
-// from Reverb/lib
 #include "LVREV.h"
-
-#if defined(_WIN32) && !defined(__MINGW32__)
-
-typedef signed char int8_t;
-typedef short       int16_t;
-typedef int         int32_t;
-
-typedef unsigned char  uint8_t;
-typedef unsigned short uint16_t;
-typedef unsigned int   uint32_t;
-
-#else
 
 #include <stdint.h>
 
-#endif
+#include <effect_environmentalreverb.h>
+#include <effect_presetreverb.h>
 
-#include <audio_effects/effect_environmentalreverb.h>
-#include <audio_effects/effect_presetreverb.h>
-
-#ifdef _WIN32
-#ifndef LIBEFFECTS_NO_EXPORT_DLL_SYMBOLS
-#ifdef LIBEFFECTS_EXPORTS
-#define EXPORT_FUNCTION __declspec(dllexport)
-#else
-#define EXPORT_FUNCTION __declspec(dllimport)
-#endif
-#else
-#define EXPORT_FUNCTION
-#endif
-// not available in VS2008
-#ifndef ENODATA
-#define ENODATA 61
-#endif
-#define inline __inline
-#else 
-#define EXPORT_FUNCTION
-#endif
-
-#if __cplusplus
+#ifdef __cplusplus
 extern "C" {
 #endif
 
@@ -70,6 +36,10 @@ extern "C" {
 #define LVREV_CUP_LOAD_ARM9E    470    // Expressed in 0.1 MIPS
 #define LVREV_MEM_USAGE         71+(LVREV_MAX_FRAME_SIZE>>7)     // Expressed in kB
 //#define LVM_PCM
+
+// not available in VS2008
+// #define ENODATA 61
+// #define inline __inline
 
 typedef struct _LPFPair_t
 {
@@ -115,27 +85,27 @@ enum {
 };
 
 //--- local function prototypes
-EXPORT_FUNCTION int  Reverb_init            (ReverbContext *pContext);
-EXPORT_FUNCTION void Reverb_free            (ReverbContext *pContext);
-EXPORT_FUNCTION int  Reverb_setConfig       (ReverbContext *pContext, effect_config_t *pConfig);
-EXPORT_FUNCTION void Reverb_getConfig       (ReverbContext *pContext, effect_config_t *pConfig);
-EXPORT_FUNCTION int  Reverb_setParameter    (ReverbContext *pContext, void *pParam, void *pValue);
-EXPORT_FUNCTION int  Reverb_getParameter    (ReverbContext *pContext,
-								             void          *pParam,
-											 uint32_t        *pValueSize,
-											 void          *pValue);
-EXPORT_FUNCTION int Reverb_LoadPreset       (ReverbContext   *pContext);
-EXPORT_FUNCTION int Reverb_process(ReverbContext *pContext,
-				                   audio_buffer_t         *inBuffer,
-				                   audio_buffer_t         *outBuffer);
-EXPORT_FUNCTION int Reverb_command(ReverbContext *pContext,
-                                   uint32_t            cmdCode,
-                                   uint32_t            cmdSize,
-                                   void                *pCmdData,
-                                   uint32_t            *replySize,
-                                   void                *pReplyData);
+int  Reverb_init            (ReverbContext *pContext);
+void Reverb_free            (ReverbContext *pContext);
+int  Reverb_setConfig       (ReverbContext *pContext, effect_config_t *pConfig);
+void Reverb_getConfig       (ReverbContext *pContext, effect_config_t *pConfig);
+int  Reverb_setParameter    (ReverbContext *pContext, void *pParam, void *pValue);
+int  Reverb_getParameter    (ReverbContext *pContext,
+				             void          *pParam,
+							 uint32_t        *pValueSize,
+							 void          *pValue);
+int Reverb_LoadPreset       (ReverbContext   *pContext);
+int Reverb_process(ReverbContext *pContext,
+                   audio_buffer_t         *inBuffer,
+                   audio_buffer_t         *outBuffer);
+int Reverb_command(ReverbContext *pContext,
+                   uint32_t            cmdCode,
+                   uint32_t            cmdSize,
+                   void                *pCmdData,
+                   uint32_t            *replySize,
+                   void                *pReplyData);
 
-#if __cplusplus
+#ifdef __cplusplus
 }  // extern "C"
 #endif
 
