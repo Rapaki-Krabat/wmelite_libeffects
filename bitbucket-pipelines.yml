@@ -3,10 +3,19 @@ pipelines:
   default:
     - step:
         script:
-          - mkdir -p build
-          - cd build
+          - pwd
+          - ls -l 
+          - ls -l ../
+          - mkdir -p build/gcc
+          - cd build/gcc
           - rm -rf *
-          - cmake ../
+          - cmake ../../
           - make
+          - cd ../../
+          - mkdir -p build/mingw64/
+          - cd build/mingw64/
+          - cmake -DCMAKE_TOOLCHAIN_FILE=../../toolchain-mingw64.cmake ../../
+          - make
+          - cd ../../
 
 
