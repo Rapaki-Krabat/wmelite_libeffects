@@ -1,0 +1,11 @@
+image: hcdaniel/debian10build:latest
+pipelines:
+  default:
+    - step:
+        script:
+          - mkdir -p build
+          - cd build
+          - rm -rf *
+          - cmake ../
+          - make
+
